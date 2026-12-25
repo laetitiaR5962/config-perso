@@ -3,8 +3,8 @@
 <p id="m">Recherche de ta position…</p>
 <script>
 var app=decodeURIComponent(location.hash.slice(1)),m=document.getElementById('m');
-if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(app))m.textContent='Ouvre cette page avec le bouton « Autour de moi » de l’appli.';
+if(!/^https:\/\/script\.google\.com\/[^?#]+\/exec(\?zone=[^#]*)?$/.test(app))m.textContent='Ouvre cette page avec le bouton « Autour de moi » de l’appli.';
 else navigator.geolocation.getCurrentPosition(function(p){
-  location.replace(app+'?lat='+p.coords.latitude.toFixed(5)+'&lng='+p.coords.longitude.toFixed(5));
+  location.replace(app+(app.indexOf('?')<0?'?':'&')+'lat='+p.coords.latitude.toFixed(5)+'&lng='+p.coords.longitude.toFixed(5));
 },function(){m.textContent='Position indisponible. Autorise la localisation puis recharge la page.'},{enableHighAccuracy:true,timeout:15000});
 </script></body></html>
