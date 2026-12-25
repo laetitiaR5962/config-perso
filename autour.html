@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Autour de moi</title></head>
+<body style="font:16px -apple-system,sans-serif;text-align:center;padding:40px 16px">
+<p id="m">Recherche de ta position…</p>
+<script>
+var app=decodeURIComponent(location.hash.slice(1)),m=document.getElementById('m');
+if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(app))m.textContent='Ouvre cette page avec le bouton « Autour de moi » de l’appli.';
+else navigator.geolocation.getCurrentPosition(function(p){
+  location.replace(app+'?lat='+p.coords.latitude.toFixed(5)+'&lng='+p.coords.longitude.toFixed(5));
+},function(){m.textContent='Position indisponible. Autorise la localisation puis recharge la page.'},{enableHighAccuracy:true,timeout:15000});
+</script></body></html>
